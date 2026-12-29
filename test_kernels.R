@@ -1,0 +1,31 @@
+# Synthetic smoke tests. No generated value is used as a study observation.
+source("phase_models.R")
+source("matched_proteins.R")
+source("survival_screen.R")
+source("performance.R")
+set.seed(709)
+n=160
+data=read.delim('data_phase_coverage.tsv')
+pp=split(data$gene[data$core==1],sub('Phase ','',data$phase[data$core==1]))
+broad=paste0("HEP_MARKER_",1:225)
+allnames=c(marker6,broad,data$gene)
+x=matrix(runif(n*length(allnames),1,8),n,dimnames=list(NULL,allnames))
+v=data.frame(t=rexp(n,.035),e=rbinom(n,1,.7),age=rnorm(n,60,10),male=rbinom(n,1,.6),
+             advanced=rbinom(n,1,.5),content=runif(n),morph=sample(1:4,n,replace=TRUE))
+v$hep=rowMeans(x[,marker6]);v$S3=score_set(x,broad)
+for(g in os4)v[[g]]=x[,g]
+res=analyze_series("test",list(v=v,X=x),pp,broad,1L,permutations=49L,nboot=8L)
+stopifnot(nrow(res$corr)==36,nrow(res$os)==9,nrow(res$pairs)==10,nrow(res$grade)==12)
+prot=x[,data$gene]+rnorm(n*70)
+pro=protein_test(v,x,prot,pp,broad,B=49L,nboot=8L)
+stopifnot(nrow(pro$matched)==24,all(is.finite(pro$matched$rho)))
+stopifnot(nrow(additional_information(v))==3)
+stopifnot(is.finite(fit_marker(v$t,v$e,v$age,v$male,scale(x[,os4[1]])[,1])[1]))
+stopifnot(all(transfer(c(1,2,2,3),.5)==c(0,0,0,1)))
+val=transport(v,list(external=v),nsim=4L,seed=127L)
+stopifnot(nrow(val)==17,all(is.finite(val$Estimate)),nrow(subset(val,Metric=="Delta.AUC24"))==1L)
+if(requireNamespace("survminer",quietly=TRUE) && requireNamespace("exactRankTests",quietly=TRUE)){
+  a=search_adjust(v$t,v$e,x[,os4],B=10L,seed=5L)
+  stopifnot(nrow(a)==4,all(a$hits<=10),all(a$p_search>0))
+}else cat("Optional optimal-cutpoint smoke test skipped.\n")
+cat("PASS. Synthetic function tests.\n")

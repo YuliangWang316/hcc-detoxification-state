@@ -1,0 +1,17 @@
+# Study sources and access
+
+The aggregate release can be checked without requesting access. Use the original data providers for any reanalysis of individual samples. Some sources require approval or agreement with a data access committee. Repeated analyses in one study and linked assays from the same people do not count as independent cohorts.
+
+| Series or resource | Material and route |
+|---|---|
+| Resection series | Published hepatocyte single-cell profiles, clinical outcomes and associated tissue exomes. GSA-Human [HRA001748](https://ngdc.cncb.ac.cn/gsa-human/browse/HRA001748) and [HRA001749](https://ngdc.cncb.ac.cn/gsa-human/browse/HRA001749), PRJCA007744, HDAC001033. [Xue et al., Nature, 2022](https://doi.org/10.1038/s41586-022-05400-x). The release uses aggregated RNA and outcome statistics. |
+| TCGA-LIHC | Tumor and adjacent tissue RNA and clinical annotation. [Genomic Data Commons](https://portal.gdc.cancer.gov/projects/TCGA-LIHC), [TCGA, Cell, 2017](https://doi.org/10.1016/j.cell.2017.05.046), [Liu et al., Cell, 2018](https://doi.org/10.1016/j.cell.2018.02.052). Thanks to the TCGA Research Network and study participants. |
+| CHCC-HBV | NODE OEP000321, RNA release OEZ00005255. Published gene-level protein and tumor purity values from Table S1 of [Gao et al., Cell, 2019](https://doi.org/10.1016/j.cell.2019.08.052). PDC000198 and PDC000199 refer to the same study. |
+| Jiang early HCC | RNA in Supplementary Table 5 of [Jiang et al., Nature, 2019](https://doi.org/10.1038/s41586-019-0987-8). [GSE124535](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE124535). Proteomics study accessions PXD006512, PXD008373 and IPX0000937000. The paired analysis uses total protein iBAQ. |
+| Japanese and French liver series | ICGC 25K projects LIRI-JP and LICA-FR. Use current [ICGC 25K access instructions](https://docs.icgc-argo.org/docs/data-access/icgc-25k-data) and linked PCAWG purity information where available. |
+| Mongolia and Gulou | Tumor RNA and survival annotations from [GSE144269](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE144269) and [GSE202069](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE202069). |
+| External cellular series | Patient-level summaries from tumor cells in [GSE151530](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE151530), [GSE149614](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149614) and [GSE156625](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE156625). Annotation and sampling differ between studies. |
+| PLANet regional study | [PLANet release](https://doi.org/10.5281/zenodo.12548543). Matched sectors in the nested SgME study, MTBLS13432, EGAD00001008648 and EGAD00001009042. [Lee et al., Molecular Systems Biology, 2026](https://doi.org/10.1038/s44320-026-00205-w). |
+| Differentiation reference | [Hoshida et al., Cancer Research, 2009](https://doi.org/10.1158/0008-5472.CAN-09-1089). Obtain [HOSHIDA_LIVER_CANCER_SUBCLASS_S3](https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/HOSHIDA_LIVER_CANCER_SUBCLASS_S3.html) independently. The score used here is a filtered continuous proxy. |
+
+The three-phase panel was curated from 92 mouse genes, mapped with Ensembl Compara, Mouse Genome Informatics and NCBI/Alliance resources. The public table gives the final human symbols and analysis decisions. This is a selected panel. It does not cover all hepatic biotransformation or transporter genes.

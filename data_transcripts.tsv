@@ -1,0 +1,30 @@
+gene	use	in_70	in_S3_proxy_before_removing_29
+CYP2A6	included	True	False
+TAT	identity overlap	False	False
+SLC22A1	included	False	False
+AP001783.1	not jointly measurable	False	False
+CYP8B1	included	True	False
+HRG	included	False	True
+SLC10A1	included	False	True
+FNDC5	included	False	False
+UGT2B15	OS marker overlap	True	False
+SERPINC1	included	False	True
+CYP7A1	not jointly measurable	False	False
+ACSM2A	included	False	False
+GPLD1	included	False	False
+ACSM2B	included	False	False
+ACADL	not jointly measurable	False	False
+SLC28A1	not jointly measurable	False	False
+PFKFB1	included	False	False
+SLC17A4	included	False	False
+ANO1	included	False	False
+CYP4F2	included	False	False
+APBA1	included	False	False
+ACSM1	included	False	False
+PDK4	included	False	True
+AASS	included	False	False
+OGDHL	not jointly measurable	False	False
+AC099552.5	not jointly measurable	False	False
+LINC02608	not jointly measurable	False	False
+HOMER2	included	False	False
+RORC	included	False	False
